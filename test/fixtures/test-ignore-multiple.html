@@ -10,6 +10,7 @@
 
 <body>
   <a href="https://example.com/1.html">Link 1</a>
+  <a href="1.html">Local link 1</a>
   <a href="2.html">Link 2</a>
   <a href="https://foobar.com/3.html">Link 3</a>
   <a href="https://github.githubassets.com/images/spinners/octocat-spinner-32.gif">Spinner</a>
@@ -22,6 +23,7 @@
     quicklink.listen({
       origins: true, // allow all initially
       ignores: [
+        new URL('1.html', location.href).href,
         /example/,
         (uri) => uri.includes('foobar'),
         (uri, elem) => elem.textContent.includes('Spinner')
