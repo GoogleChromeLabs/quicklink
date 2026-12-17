@@ -20,7 +20,7 @@ import requestIdleCallback from './request-idle-callback.mjs';
 import {addSpeculationRules, removeSpeculationRule, hasSpecRulesSupport} from './prerender.mjs';
 
 /**
- * @typedef {(RegExp|((href: string, node: Element) => boolean))} FilterMatcher
+ * @typedef {(string|RegExp|((href: string, node: Element) => boolean))} FilterMatcher
  */
 
 // Cache of URLs we've prefetched
@@ -34,7 +34,8 @@ let shouldPrerenderAndPrefetch = false;
 
 /**
  * Determine if the anchor tag should be prefetched.
- * A filter can be a RegExp, Function, or Array of both.
+ * A filter can be a string, RegExp, Function, or Array of these.
+ *   - Strings match the full URL exactly
  *   - Function receives `node.href, node` arguments
  *   - RegExp receives `node.href` only (the full URL)
  * @param  {Element}  node    The anchor (<a>) tag.
@@ -42,6 +43,7 @@ let shouldPrerenderAndPrefetch = false;
  * @returns {boolean}         If true, then it should be ignored
  */
 function isIgnored(node, filter) {
+  if (typeof filter === 'string') return node.href === filter;
   return Array.isArray(filter) ?
     filter.some(x => isIgnored(node, x)) :
     (filter.test || filter).call(filter, node.href, node);

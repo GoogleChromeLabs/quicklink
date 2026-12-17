@@ -236,6 +236,7 @@ mainSuite('should only prefetch links after ignore patterns allowed it (multiple
 
   // => origins: true (all)
   // => ignores: [...]
+  assert.not.ok(responseURLs.includes(`${server}/1.html`));
   assert.ok(responseURLs.includes(`${server}/2.html`));
   // /example/
   assert.not.ok(responseURLs.includes('https://example.com/1.html'));
