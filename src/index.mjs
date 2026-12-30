@@ -209,11 +209,15 @@ export function listen(options = {}) {
     // Find all links & connect them to IO if allowed.
     // Skip anchors with the `download` attribute - those often point at large
     // binary payloads that are wasteful to prefetch.
-    const isAnchorElement = options.el && options.el.length > 0 && options.el[0].nodeName === 'A';
-    const elementsToListen = isAnchorElement ? options.el : (options.el || document).querySelectorAll('a:not([download])');
+    let links = options.el || document;
+    if (links.nodeName === 'A') {
+      links = [links];
+    } else if (links.querySelectorAll) {
+      links = links.querySelectorAll('a:not([download])');
+    }
 
-    for (const link of elementsToListen) {
-      // NodeList of anchors may still include download links
+    for (const link of links) {
+      // Explicitly supplied anchors may still include download links.
       if (link.hasAttribute('download')) continue;
       // If the anchor matches a permitted origin
       // ~> A `[]` or `true` means everything is allowed

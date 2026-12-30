@@ -141,6 +141,40 @@ mainSuite('should prefetch in-viewport links from NodeList', async context => {
   assert.ok(responseURLs.includes(`${server}/3.html`));
 });
 
+mainSuite('should prefetch a single anchor but skip downloads and unrelated links', async context => {
+  const responseURLs = [];
+  context.page.on('response', resp => {
+    responseURLs.push(resp.url());
+  });
+  await context.page.goto(`${server}/test-anchor-source.html`);
+  await context.page.evaluate(() => {
+    window.quicklink.listen({el: document.querySelector('#target')});
+    window.quicklink.listen({el: document.querySelector('a[download]')});
+  });
+  await sleep();
+  assert.ok(responseURLs.includes(`${server}/1.html`));
+  assert.not.ok(responseURLs.includes(`${server}/2.html`));
+  assert.not.ok(responseURLs.includes(`${server}/3.html`));
+});
+
+mainSuite('should do nothing for an empty NodeList', async context => {
+  const responseURLs = [];
+  context.page.on('response', resp => {
+    responseURLs.push(resp.url());
+  });
+  await context.page.goto(`${server}/test-anchor-source.html`);
+  await context.page.evaluate(() => {
+    window.quicklink.listen({
+      el: document.querySelectorAll('a.missing'),
+      // Run immediately so any exception reaches the test.
+      timeoutFn: callback => callback(),
+    });
+  });
+  await sleep();
+  assert.not.ok(responseURLs.includes(`${server}/1.html`));
+  assert.not.ok(responseURLs.includes(`${server}/3.html`));
+});
+
 mainSuite('should only prefetch links if allowed in origins list', async context => {
   const responseURLs = [];
   context.page.on('response', resp => {
