@@ -25,7 +25,8 @@
     "fix": "npm run lint -- --fix",
     "start": "sirv --dev --no-clear --no-logs --host 127.0.0.1 --port 8080",
     "uvu": "uvu test",
-    "test": "npm-run-all build-all --parallel --race start uvu",
+    "test": "npm-run-all build-all test-types --parallel --race start uvu",
+    "test-types": "tsc --strict --noEmit --jsx react-jsx --module node16 test-d/react-hoc.tsx",
     "build": "rollup -c --environment BUNDLE:core",
     "build-plugin": "rollup -c --environment BUNDLE:react",
     "build-react-chunks": "rollup -c --environment BUNDLE:react-hoc",
@@ -69,6 +70,7 @@
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-terser": "^1.0.0",
     "@size-limit/file": "^13.0.3",
+    "@types/react": "^19.2.8",
     "conventional-changelog": "^8.1.0",
     "cross-env": "^10.1.0",
     "eslint": "^9.39.5",
@@ -83,6 +85,7 @@
     "rollup": "^4.62.4",
     "sirv-cli": "^3.0.1",
     "size-limit": "^13.0.3",
+    "typescript": "^5.9.3",
     "uvu": "^0.5.6"
   },
   "allowScripts": {
