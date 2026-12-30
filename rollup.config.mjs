@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import babel from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
 import {nodeResolve} from '@rollup/plugin-node-resolve';
@@ -139,7 +140,19 @@ const reactModernConfig = {
 const reactHocConfig = {
   input: 'src/react-chunks.js',
   external: ['react', 'react-dom', 'route-manifest', './quicklink.js'],
-  plugins: reactLegacyPlugins,
+  plugins: [
+    ...reactLegacyPlugins,
+    {
+      name: 'react-hoc-types',
+      generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'hoc.d.ts',
+          source: readFileSync('src/react-chunks.d.ts', 'utf8'),
+        });
+      },
+    },
+  ],
   treeshake: true,
   output: [
     {
