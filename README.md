@@ -122,7 +122,7 @@ const options = {
 
 Returns: `Function`
 
-A "reset" function is returned, which will empty the active `IntersectionObserver` and the cache of URLs that have already been prefetched or prerendered. This can be used between page navigations and/or when significant DOM changes have occurred.
+A "reset" function is returned, which disconnects the `IntersectionObserver` and clears Quicklink's internal record of URLs marked for prefetching. It does not clear the browser's HTTP cache or Quicklink's internal prerender URL record. This can be used between page navigations and/or when significant DOM changes have occurred.
 
 #### options.prerender
 
